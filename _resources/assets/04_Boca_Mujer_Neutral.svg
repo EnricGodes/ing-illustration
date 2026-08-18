@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="FACE" xmlns="http://www.w3.org/2000/svg" width="5.64cm" height="5.64cm" viewBox="0 0 160 160">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #5c1c13;
+      }
+    </style>
+  </defs>
+  <path id="Mouth_closed_smile" class="cls-1" d="M80.16,90.05c0-1.07-.99-1.56-1.89-1.78-.81-.2-1.67-.08-2.4.32l-5.21,2.78s8.8,11.92,18.69,0l-5.07-2.74c-.89-.48-1.95-.57-2.88-.18-.65.27-1.23.75-1.23,1.6"/>
+</svg>

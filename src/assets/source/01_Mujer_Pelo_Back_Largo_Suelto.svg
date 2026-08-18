@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="FACE" xmlns="http://www.w3.org/2000/svg" width="5.64cm" height="5.64cm" viewBox="0 0 160 160">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #ffcc94;
+      }
+    </style>
+  </defs>
+  <polygon class="cls-1" points="115.01 118.96 124.21 118.96 115.01 39.71 115.01 118.96"/>
+  <rect class="cls-1" x="44.99" y="39.71" width="70.02" height="79.25"/>
+  <polygon class="cls-1" points="44.99 118.96 35.79 118.96 44.99 39.71 44.99 118.96"/>
+</svg>

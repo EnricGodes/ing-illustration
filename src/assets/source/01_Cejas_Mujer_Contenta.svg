@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="FACE" xmlns="http://www.w3.org/2000/svg" width="5.64cm" height="5.64cm" viewBox="0 0 160 160">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #5c1c13;
+      }
+    </style>
+  </defs>
+  <g id="Eyebrows_">
+    <path class="cls-1" d="M83.19,54.25c6.9-9.87,15.6-10.53,22.39-.52,0,0-6.47-2.03-11.8-2.03s-10.59,2.55-10.59,2.55"/>
+    <path class="cls-1" d="M75.14,54.25c-6.9-9.87-15.6-10.53-22.39-.52,0,0,6.47-2.03,11.8-2.03s10.59,2.55,10.59,2.55"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+# Railway/Nixpacks build. Node 20+ is required by the build scripts.
+[phases.setup]
+nixPkgs = ["nodejs_22"]
+
+[phases.install]
+cmds = ["npm ci"]
+
+[phases.build]
+cmds = ["npm run build"]
+
+[start]
+cmd = "npm start"

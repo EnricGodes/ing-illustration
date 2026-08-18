@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="FACE" xmlns="http://www.w3.org/2000/svg" width="5.64cm" height="5.64cm" viewBox="0 0 160 160">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #5c1c13;
+      }
+    </style>
+  </defs>
+  <path class="cls-1" d="M50.16,75.18v-16.71c0-13.6,10.9-24.63,24.34-24.63h11.71c13.44,0,24.34,11.03,24.34,24.63v16.71h4.77v-32.1c0-14.74-11.95-26.69-26.69-26.69h-16.56c-14.74,0-26.69,11.95-26.69,26.69v32.1h4.77Z"/>
+  <rect class="cls-1" x="83.61" y="30.04" width="26.12" height="22.33"/>
+  <rect class="cls-1" x="49.8" y="30.04" width="25.94" height="22.33"/>
+</svg>

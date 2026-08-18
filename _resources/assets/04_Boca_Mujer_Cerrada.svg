@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="FACE" xmlns="http://www.w3.org/2000/svg" width="5.64cm" height="5.64cm" viewBox="0 0 160 160">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #e73245;
+        stroke-miterlimit: 10;
+        stroke-width: 2.68px;
+      }
+
+      .cls-2 {
+        fill: #e73245;
+      }
+    </style>
+  </defs>
+  <path class="cls-2" d="M69.25,94.89s9.34-9.34,21.5,0"/>
+  <path class="cls-1" d="M69.25,94.89s9.34-9.34,21.5,0"/>
+</svg>

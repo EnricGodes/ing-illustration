@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="FACE" xmlns="http://www.w3.org/2000/svg" width="5.64cm" height="5.64cm" viewBox="0 0 160 160">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #c6c6c6;
+      }
+    </style>
+  </defs>
+  <path class="cls-1" d="M94.94,120.22h-29.85c-10.95,0-19.83-8.88-19.83-19.83v-19.68c0-10.95,8.88-19.83,19.83-19.83h29.85c10.95,0,19.83,8.88,19.83,19.83v19.68c0,10.95-8.88,19.83-19.83,19.83"/>
+  <g>
+    <rect class="cls-1" x="45.27" y="67.71" width="4.72" height="23.28"/>
+    <rect class="cls-1" x="110.05" y="66.28" width="4.72" height="23.28"/>
+  </g>
+</svg>
