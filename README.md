@@ -34,7 +34,7 @@ models or WASM to a client that has not logged in. Set `ACCESS_PASSWORD` to
 change the password and `SESSION_SECRET` to keep sessions alive across
 redeploys.
 
-See [DEPLOY.md](DEPLOY.md) for the Railway build/start commands and variables.
+See [DEPLOY.md](DEPLOY.md) for the Cloudflare deploy (https://ing-illustration.godes.org).
 
 ## Placing the illustration assets
 

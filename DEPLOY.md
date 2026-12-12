@@ -1,65 +1,58 @@
 # Deployment
 
-The app builds to a static bundle (`dist/`) that is served by `server.mjs`, a
-zero-dependency Node server which puts the whole site behind a shared password.
+Live at **https://ing-illustration.godes.org**, served by the Cloudflare Worker
+`ing-illustration` (account `354ce431545e9fc37911fb93ae82bfd8`, zone `godes.org`).
 
-## Build and run locally (production mode)
+The app builds to a static bundle (`dist/`). The Worker in `worker/index.js`
+serves it through the static-assets binding with `run_worker_first: true`, so
+every request, including models and WASM, passes the shared-password gate first.
+
+## Deploy
 
 ```bash
 npm ci
-npm run build     # normalise assets -> fetch MediaPipe models -> typecheck -> vite build
-npm start         # serves dist/ on http://localhost:8080 behind the password gate
+npm run deploy    # = npm run build && wrangler deploy
 ```
 
-`npm run dev` still runs the ungated Vite dev server on port 5173.
+`npm run build` normalises assets, fetches the MediaPipe models (~19 MB, so the
+app never calls a CDN at runtime), typechecks and runs `vite build`.
+`wrangler deploy` uploads `dist/` and the Worker, and attaches the custom domain
+`ing-illustration.godes.org` (configured in `wrangler.jsonc`).
 
-## Commands Railway needs
+Wrangler must be logged in to the Cloudflare account (`npx wrangler login`).
 
-| Setting        | Value                        |
-| -------------- | ---------------------------- |
-| Install        | `npm ci`                     |
-| Build          | `npm run build`              |
-| Start          | `npm start`                  |
-| Health check   | `/healthz`                   |
-| Node version   | 20 or newer (pinned to 22)   |
+## Secrets
 
-These are already committed in `railway.json` and `nixpacks.toml`, so a Railway
-service created from this repo picks them up automatically — no manual setup
-beyond the environment variables below.
+| Secret            | Required | Default    | Purpose                                         |
+| ----------------- | -------- | ---------- | ----------------------------------------------- |
+| `SESSION_SECRET`  | **yes**  | —          | Signs the auth cookie. The Worker returns 500 without it. |
+| `ACCESS_PASSWORD` | no       | `rocbrand` | The shared password for the access gate.        |
 
-## Environment variables
-
-| Variable          | Required | Default              | Purpose                                                        |
-| ----------------- | -------- | -------------------- | -------------------------------------------------------------- |
-| `ACCESS_PASSWORD` | no       | `rocbrand`           | The shared password for the access gate.                        |
-| `SESSION_SECRET`  | **yes**  | random on each boot  | Signs the auth cookie. Without it every redeploy logs everyone out. |
-| `PORT`            | no       | `8080`               | Railway sets this automatically; do not override.               |
-
-Set `SESSION_SECRET` to any long random string, e.g.:
+Set or rotate them with:
 
 ```bash
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+npx wrangler secret put SESSION_SECRET
+npx wrangler secret put ACCESS_PASSWORD
 ```
 
-## Deploying on Railway
+Rotating `SESSION_SECRET` logs everyone out.
 
-1. **New Project → Deploy from GitHub repo** → `EnricGodes/ing-illustration`.
-2. Railway detects `railway.json` / `nixpacks.toml` and uses the commands above.
-3. Under **Variables**, add `SESSION_SECRET` (and `ACCESS_PASSWORD` if you want
-   something other than the default).
-4. Under **Settings → Networking**, click **Generate Domain**.
-5. First build takes a few minutes: it downloads ~19 MB of MediaPipe models
-   (`npm run fetch-models`) so the app never calls a CDN at runtime.
+## Run locally
+
+- `npm run dev`: ungated Vite dev server on port 5173.
+- `npx wrangler dev` (after `npm run build`): the Worker with its gate; put
+  secrets in `.dev.vars`.
+- `npm start`: the equivalent Node server (`server.mjs`) on port 8080.
 
 ## How the password gate works
 
-- Any request without a valid cookie gets the login page — the built bundle,
+- Any request without a valid cookie gets the login page. The built bundle,
   the models and the WASM runtime are never served to an unauthenticated
   client, so nothing is reachable by guessing asset URLs.
 - Posting the correct password to `/login` sets an `HttpOnly`, `SameSite=Lax`,
-  `Secure` (behind HTTPS) cookie containing an HMAC-signed expiry, valid for 30
-  days. The password itself is never stored in the cookie.
-- `/logout` clears the cookie. `/healthz` stays public for Railway's health check.
+  `Secure` cookie containing an HMAC-signed expiry, valid for 30 days. The
+  password itself is never stored in the cookie.
+- `/logout` clears the cookie. `/healthz` stays public.
 
 This is a single shared password, not per-user accounts: treat it as a soft gate
 for sharing a preview, not as protection for confidential data.

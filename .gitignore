@@ -12,3 +12,6 @@ public/mediapipe/
 
 # Verification output
 preview*.png
+
+# Wrangler local state
+.wrangler/

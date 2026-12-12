@@ -1,5 +1,6 @@
 /**
- * Production server for Railway (and any Node host).
+ * Local production-mode server (any Node host). Production runs on the
+ * Cloudflare Worker in worker/index.js; this file mirrors its password gate.
  *
  * Serves the built `dist/` folder behind a single shared password. The gate is
  * server-side on purpose: the static bundle is never sent to a client that has
@@ -9,7 +10,7 @@
  * Env:
  *   ACCESS_PASSWORD  shared password (default: rocbrand)
  *   SESSION_SECRET   signing key for the auth cookie (default: random per boot)
- *   PORT             port to listen on (Railway sets this)
+ *   PORT             port to listen on (default 8080)
  */
 
 import { createServer } from 'node:http';

@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ing-illustration",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "account_id": "354ce431545e9fc37911fb93ae82bfd8",
+  "workers_dev": false,
+  "routes": [{ "pattern": "ing-illustration.godes.org", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "single-page-application"
+  }
+  // Secrets (set with `wrangler secret put`): SESSION_SECRET, ACCESS_PASSWORD
+}

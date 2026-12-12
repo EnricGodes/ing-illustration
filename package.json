@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^0.10.18",
@@ -34,7 +35,8 @@
     "jsdom": "^25.0.1",
     "typescript": "^5.7.2",
     "vite": "^6.0.5",
-    "vitest": "^2.1.8"
+    "vitest": "^2.1.8",
+    "wrangler": "^4.173.1"
   },
   "allowScripts": {
     "esbuild@0.25.12": true,
